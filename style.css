@@ -288,3 +288,50 @@ footer a:hover { color: var(--paper); }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Testimonials ---------- */
+.quote { display: flex; flex-direction: column; gap: 22px; }
+.quote blockquote { font-family: "Space Grotesk", sans-serif; font-size: 20px; line-height: 1.45; color: var(--ink); }
+.quote blockquote::before { content: "\201C"; display: block; font-size: 56px; line-height: .6; color: var(--accent); margin-bottom: 8px; }
+.quote figcaption { border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 4px; }
+.quote figcaption strong { font-size: 16px; }
+.quote figcaption span { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+
+/* ---------- About ---------- */
+.about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start; }
+@media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; gap: 28px; } }
+.about-grid p { font-size: 18px; color: var(--text); margin-bottom: 18px; max-width: 60ch; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+/* ---------- Price badge ---------- */
+.price-badge {
+  display: inline-flex; align-items: baseline; gap: 10px; margin-top: 28px;
+  padding: 14px 22px; border-radius: 14px; background: var(--white); border: 1px solid var(--line);
+}
+.price-badge b { font-family: "Space Grotesk", sans-serif; font-size: 30px; color: var(--accent); }
+.price-badge span { font-size: 15px; color: var(--text); }
+
+/* ---------- WhatsApp floating button ---------- */
+.wa-float {
+  position: fixed; left: 22px; bottom: 22px; z-index: 40;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 20px; border-radius: 999px; background: #25D366; color: var(--ink);
+  font-weight: 600; font-size: 15px; text-decoration: none;
+  box-shadow: 0 12px 28px -10px rgba(37,211,102,.7);
+  transition: transform .25s var(--ease), box-shadow .25s;
+}
+.wa-float:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -10px rgba(37,211,102,.9); }
+.wa-float svg { width: 22px; height: 22px; fill: currentColor; }
+@media (max-width: 640px) { .wa-float span { display: none; } .wa-float { padding: 15px; } }
+.testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 760px) { .testimonial-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Pricing table ---------- */
+.price-table { margin-top: 40px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; max-width: 860px; }
+.price-row { display: flex; justify-content: space-between; gap: 20px; padding: 18px 28px; border-top: 1px solid var(--line); font-size: 16px; transition: background .25s; }
+.price-row:first-child { border-top: 0; }
+.price-row:not(.head):hover { background: #FBFAF6; }
+.price-row span:last-child { font-family: "Space Grotesk", sans-serif; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.price-row.head { background: var(--ink); color: var(--paper); font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+.price-row.head span:last-child { color: var(--paper); font-family: "JetBrains Mono", monospace; font-weight: 500; }
+@media (max-width: 560px) { .price-row { flex-direction: column; gap: 4px; } }
