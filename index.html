@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technologia Studio — Design, UI/UX, Video &amp; Apps</title>
+<meta name="description" content="Technologia Studio: graphic design, UI/UX, websites, video editing, app development and security audits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0B0D10;
+    --paper: #F4F1EA;
+    --accent: #3D5AFE;
+    --muted: #6B6F76;
+    --line: #DDD8CC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { font-family: "Inter", system-ui, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+  h1, h2, h3 { font-family: "Space Grotesk", system-ui, sans-serif; line-height: 1.08; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 110px 0; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .lead { font-size: 19px; color: #2A2D33; max-width: 60ch; }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(244,241,234,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .nav img { height: 34px; width: auto; }
+  .nav ul { display: flex; gap: 28px; list-style: none; }
+  .nav ul a { text-decoration: none; font-size: 15px; font-weight: 500; }
+  .nav ul a:hover { color: var(--accent); }
+  @media (max-width: 640px) { .nav ul { gap: 16px; } .nav ul a { font-size: 14px; } }
+
+  /* Buttons */
+  .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 2px solid var(--ink); }
+  .btn.solid { background: var(--ink); color: var(--paper); }
+  .btn.solid:hover { background: var(--accent); border-color: var(--accent); }
+  .btn.ghost:hover { background: var(--ink); color: var(--paper); }
+  .btn.blue { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Home */
+  .hero { padding: 120px 0 110px; }
+  .hero h1 { font-size: clamp(44px, 7vw, 88px); max-width: 15ch; margin-bottom: 28px; }
+  .hero .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 36px; }
+  .hero .bar { width: 80px; height: 6px; background: var(--accent); margin-bottom: 28px; }
+  .trust { margin-top: 64px; display: flex; gap: 28px; flex-wrap: wrap; font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); }
+
+  /* Services */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 48px; }
+  .service { background: #fff; border: 1px solid var(--line); padding: 32px; }
+  .service .num { font-family: "JetBrains Mono", monospace; color: var(--accent); font-size: 14px; margin-bottom: 18px; }
+  .service h3 { font-size: 24px; margin-bottom: 10px; }
+  .service p { color: #2A2D33; font-size: 16px; }
+
+  .process { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
+  .process div { padding: 24px 24px 0 0; }
+  .process span { font-family: "JetBrains Mono", monospace; color: var(--accent); font-size: 14px; }
+  .process h3 { font-size: 20px; margin: 10px 0 6px; }
+  .process p { color: var(--muted); font-size: 15px; }
+
+  /* Work */
+  .work-note { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 48px; }
+  .project { background: #fff; border: 1px solid var(--line); overflow: hidden; }
+  .project .thumb { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-size: 13px; letter-spacing: 0.08em; color: var(--muted); background: repeating-linear-gradient(45deg, #EEEAE0, #EEEAE0 12px, #F6F3EC 12px, #F6F3EC 24px); border-bottom: 1px solid var(--line); }
+  .project .body { padding: 24px; }
+  .project h3 { font-size: 22px; margin-bottom: 6px; }
+  .project p { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+  .project a { font-weight: 600; font-size: 15px; color: var(--accent); text-decoration: none; }
+  .project a:hover { text-decoration: underline; }
+  .work-cta { margin-top: 40px; }
+
+  /* Contact */
+  .contact-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: start; }
+  @media (max-width: 800px) { .contact-wrap { grid-template-columns: 1fr; gap: 40px; } }
+  .contact-list { list-style: none; margin-top: 28px; display: grid; gap: 18px; }
+  .contact-list .label { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .contact-list a { font-size: 20px; font-weight: 500; text-decoration: none; }
+  .contact-list a:hover { color: var(--accent); }
+  .cta-box { background: var(--accent); color: #fff; padding: 48px; }
+  .cta-box h3 { font-size: 36px; margin-bottom: 14px; }
+  .cta-box p { margin-bottom: 28px; color: #E6EBFF; }
+  .cta-box .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .cta-box .btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  footer { background: var(--ink); color: #B9B6AE; padding: 40px 0; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  footer img { height: 28px; width: auto; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#home"><img src="assets/technologia-logo-ink.png" alt="Technologia Studio"></a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HOME -->
+<section id="home" class="hero" style="border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="bar"></div>
+    <div class="eyebrow">Creative studio</div>
+    <h1>Brands, websites and apps that work as hard as you do.</h1>
+    <p class="lead">Technologia Studio brings your business to life through graphic design, UI/UX, video, app development and security. One studio, one consistent result.</p>
+    <div class="actions">
+      <a class="btn solid" href="#contact">Start a project</a>
+      <a class="btn ghost" href="#work">See our work</a>
+    </div>
+    <div class="trust">
+      <span>Graphic design</span><span>·</span><span>UI/UX</span><span>·</span><span>Video editing</span><span>·</span><span>App development</span><span>·</span><span>Security audits</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow">01 — Services</div>
+    <h2 style="font-size: clamp(32px, 4vw, 48px); margin-bottom: 16px;">What we do</h2>
+    <p class="lead">Each service is designed to work on its own or together with the others.</p>
+
+    <div class="services-grid">
+      <div class="service">
+        <div class="num">01</div>
+        <h3>Website design</h3>
+        <p>Modern, responsive websites designed around what your customers need to do next.</p>
+      </div>
+      <div class="service">
+        <div class="num">02</div>
+        <h3>Graphic design</h3>
+        <p>Logos, brand identity, social media content and print materials that look like one brand.</p>
+      </div>
+      <div class="service">
+        <div class="num">03</div>
+        <h3>UI/UX design</h3>
+        <p>Clear, intuitive interfaces for apps and websites, planned and tested before we build.</p>
+      </div>
+      <div class="service">
+        <div class="num">04</div>
+        <h3>Video editing</h3>
+        <p>Short-form and promotional videos edited for engagement on Instagram, TikTok, and YouTube.</p>
+      </div>
+      <div class="service">
+        <div class="num">05</div>
+        <h3>App development</h3>
+        <p>iOS and Android apps built from design to launch, with a focus on clean performance.</p>
+      </div>
+      <div class="service">
+        <div class="num">06</div>
+        <h3>Security audits</h3>
+        <p>Penetration testing and security reviews that help protect your website and your users.</p>
+      </div>
+    </div>
+
+    <div class="process">
+      <div><span>01</span><h3>Brief and discovery</h3><p>We learn your goals, audience, and constraints.</p></div>
+      <div><span>02</span><h3>Design and prototype</h3><p>You review clickable designs before we build.</p></div>
+      <div><span>03</span><h3>Build and launch</h3><p>We ship, test, and hand everything over.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow">02 — Work</div>
+    <h2 style="font-size: clamp(32px, 4vw, 48px); margin-bottom: 16px;">Selected work</h2>
+    <p class="lead">Full projects and case studies are on our Behance portfolio.</p>
+
+    <div class="work-grid">
+      <article class="project">
+        <div class="thumb">[PROJECT IMAGE 01]</div>
+        <div class="body">
+          <h3>Brand identity project</h3>
+          <p>Logo, colour system and typography for a new brand.</p>
+          <a href="https://www.behance.net/hussnainwaheed1" target="_blank" rel="noopener">View on Behance →</a>
+        </div>
+      </article>
+      <article class="project">
+        <div class="thumb">[PROJECT IMAGE 02]</div>
+        <div class="body">
+          <h3>Website redesign</h3>
+          <p>Responsive homepage and service pages designed for clearer enquiries.</p>
+          <a href="https://www.behance.net/hussnainwaheed1" target="_blank" rel="noopener">View on Behance →</a>
+        </div>
+      </article>
+      <article class="project">
+        <div class="thumb">[PROJECT IMAGE 03]</div>
+        <div class="body">
+          <h3>Social media campaign</h3>
+          <p>Post, story and video templates for a consistent online presence.</p>
+          <a href="https://www.behance.net/hussnainwaheed1" target="_blank" rel="noopener">View on Behance →</a>
+        </div>
+      </article>
+    </div>
+    <div class="work-cta">
+      <a class="btn ghost" href="https://www.behance.net/hussnainwaheed1" target="_blank" rel="noopener">See the full portfolio on Behance</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap contact-wrap">
+    <div>
+      <div class="eyebrow">03 — Contact</div>
+      <h2 style="font-size: clamp(32px, 4vw, 48px);">Let's talk about your project</h2>
+      <p class="lead" style="margin-top:16px;">Tell us what you're building and we'll reply with next steps.</p>
+      <ul class="contact-list">
+        <li><div class="label">Email</div><a href="mailto:hussnainwaheed74@gmail.com">hussnainwaheed74@gmail.com</a></li>
+        <li><div class="label">Phone</div><a href="tel:+923035169558">+92 303 5169558</a></li>
+        <li><div class="label">Instagram</div><a href="https://www.instagram.com/technologia.studio/" target="_blank" rel="noopener">@technologia.studio</a></li>
+      </ul>
+    </div>
+    <div class="cta-box">
+      <h3>Free consultation</h3>
+      <p>Send us a message on Instagram with the word "PROJECT" and we'll set up a call to talk through your goals.</p>
+      <a class="btn" href="https://www.instagram.com/technologia.studio/" target="_blank" rel="noopener">DM "PROJECT" on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/technologia-logo-paper.png" alt="Technologia Studio">
+    <span>© 2026 Technologia Studio. All rights reserved.</span>
+  </div>
+</footer>
+
+</body>
+</html>
