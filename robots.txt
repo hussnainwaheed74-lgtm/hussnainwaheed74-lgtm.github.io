@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hussnainwaheed74-lgtm.github.io/sitemap.xml
