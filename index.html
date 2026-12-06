@@ -3,240 +3,196 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Technologia Studio — Design, UI/UX, Video &amp; Apps</title>
-<meta name="description" content="Technologia Studio: graphic design, UI/UX, websites, video editing, app development and security audits.">
+<title>Technologia Studio | Graphic Design, Web Design, Apps and Video in Pakistan</title>
+<meta name="description" content="Technologia Studio designs brands, websites, apps and video content. Graphic design, UI/UX, website design, app development and security audits.">
+<link rel="canonical" href="https://hussnainwaheed74-lgtm.github.io/">
+<meta property="og:title" content="Technologia Studio">
+<meta property="og:description" content="Brands, websites and apps that work as hard as you do.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/technologia-logo-ink.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink: #0B0D10;
-    --paper: #F4F1EA;
-    --accent: #3D5AFE;
-    --muted: #6B6F76;
-    --line: #DDD8CC;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-  body { font-family: "Inter", system-ui, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
-  h1, h2, h3 { font-family: "Space Grotesk", system-ui, sans-serif; line-height: 1.08; }
-  a { color: inherit; }
-  img { max-width: 100%; display: block; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 110px 0; border-bottom: 1px solid var(--line); }
-  .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
-  .lead { font-size: 19px; color: #2A2D33; max-width: 60ch; }
-
-  /* Header */
-  header { position: sticky; top: 0; z-index: 10; background: rgba(244,241,234,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-  .nav img { height: 34px; width: auto; }
-  .nav ul { display: flex; gap: 28px; list-style: none; }
-  .nav ul a { text-decoration: none; font-size: 15px; font-weight: 500; }
-  .nav ul a:hover { color: var(--accent); }
-  @media (max-width: 640px) { .nav ul { gap: 16px; } .nav ul a { font-size: 14px; } }
-
-  /* Buttons */
-  .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 2px solid var(--ink); }
-  .btn.solid { background: var(--ink); color: var(--paper); }
-  .btn.solid:hover { background: var(--accent); border-color: var(--accent); }
-  .btn.ghost:hover { background: var(--ink); color: var(--paper); }
-  .btn.blue { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-  /* Home */
-  .hero { padding: 120px 0 110px; }
-  .hero h1 { font-size: clamp(44px, 7vw, 88px); max-width: 15ch; margin-bottom: 28px; }
-  .hero .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 36px; }
-  .hero .bar { width: 80px; height: 6px; background: var(--accent); margin-bottom: 28px; }
-  .trust { margin-top: 64px; display: flex; gap: 28px; flex-wrap: wrap; font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); }
-
-  /* Services */
-  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 48px; }
-  .service { background: #fff; border: 1px solid var(--line); padding: 32px; }
-  .service .num { font-family: "JetBrains Mono", monospace; color: var(--accent); font-size: 14px; margin-bottom: 18px; }
-  .service h3 { font-size: 24px; margin-bottom: 10px; }
-  .service p { color: #2A2D33; font-size: 16px; }
-
-  .process { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
-  .process div { padding: 24px 24px 0 0; }
-  .process span { font-family: "JetBrains Mono", monospace; color: var(--accent); font-size: 14px; }
-  .process h3 { font-size: 20px; margin: 10px 0 6px; }
-  .process p { color: var(--muted); font-size: 15px; }
-
-  /* Work */
-  .work-note { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); margin-top: 8px; }
-  .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 48px; }
-  .project { background: #fff; border: 1px solid var(--line); overflow: hidden; }
-  .project .thumb { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-size: 13px; letter-spacing: 0.08em; color: var(--muted); background: repeating-linear-gradient(45deg, #EEEAE0, #EEEAE0 12px, #F6F3EC 12px, #F6F3EC 24px); border-bottom: 1px solid var(--line); }
-  .project .body { padding: 24px; }
-  .project h3 { font-size: 22px; margin-bottom: 6px; }
-  .project p { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
-  .project a { font-weight: 600; font-size: 15px; color: var(--accent); text-decoration: none; }
-  .project a:hover { text-decoration: underline; }
-  .work-cta { margin-top: 40px; }
-
-  /* Contact */
-  .contact-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: start; }
-  @media (max-width: 800px) { .contact-wrap { grid-template-columns: 1fr; gap: 40px; } }
-  .contact-list { list-style: none; margin-top: 28px; display: grid; gap: 18px; }
-  .contact-list .label { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
-  .contact-list a { font-size: 20px; font-weight: 500; text-decoration: none; }
-  .contact-list a:hover { color: var(--accent); }
-  .cta-box { background: var(--accent); color: #fff; padding: 48px; }
-  .cta-box h3 { font-size: 36px; margin-bottom: 14px; }
-  .cta-box p { margin-bottom: 28px; color: #E6EBFF; }
-  .cta-box .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-  .cta-box .btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-
-  footer { background: var(--ink); color: #B9B6AE; padding: 40px 0; font-size: 14px; }
-  footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-  footer img { height: 28px; width: auto; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
+<header class="site-header">
   <div class="wrap nav">
-    <a href="#home"><img src="assets/technologia-logo-ink.png" alt="Technologia Studio"></a>
-    <ul>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#contact">Contact</a></li>
+    <a class="logo" href="index.html"><img src="assets/technologia-logo-ink.png" alt="Technologia Studio"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-label="Open menu">Menu</button>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
   </div>
 </header>
 
-<!-- HOME -->
-<section id="home" class="hero" style="border-bottom:1px solid var(--line);">
+<main>
+
+<!-- HERO -->
+<section class="hero">
   <div class="wrap">
-    <div class="bar"></div>
-    <div class="eyebrow">Creative studio</div>
-    <h1>Brands, websites and apps that work as hard as you do.</h1>
+    <div class="eyebrow">Creative studio · Design · Web · Apps</div>
+    <h1>Brands, websites and apps that <span class="rotator" data-rotate="work hard|look sharp|convert|launch"></span></h1>
     <p class="lead">Technologia Studio brings your business to life through graphic design, UI/UX, video, app development and security. One studio, one consistent result.</p>
-    <div class="actions">
-      <a class="btn solid" href="#contact">Start a project</a>
-      <a class="btn ghost" href="#work">See our work</a>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="contact.html">Start a project <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="work.html">See our work</a>
     </div>
-    <div class="trust">
-      <span>Graphic design</span><span>·</span><span>UI/UX</span><span>·</span><span>Video editing</span><span>·</span><span>App development</span><span>·</span><span>Security audits</span>
+    <div class="hero-tags">
+      <span class="tag">Graphic design</span>
+      <span class="tag">UI/UX</span>
+      <span class="tag">Website design</span>
+      <span class="tag">Video editing</span>
+      <span class="tag">App development</span>
+      <span class="tag">Security audits</span>
     </div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section id="services">
+<!-- SERVICES PREVIEW -->
+<section>
   <div class="wrap">
-    <div class="eyebrow">01 — Services</div>
-    <h2 style="font-size: clamp(32px, 4vw, 48px); margin-bottom: 16px;">What we do</h2>
-    <p class="lead">Each service is designed to work on its own or together with the others.</p>
-
-    <div class="services-grid">
-      <div class="service">
-        <div class="num">01</div>
+    <div class="eyebrow reveal">What we do</div>
+    <h2 class="section-title reveal">Everything your brand needs, in one studio.</h2>
+    <div class="grid grid-3" style="margin-top:48px;">
+      <a class="card reveal" href="services.html#websites" style="text-decoration:none;">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
         <h3>Website design</h3>
         <p>Modern, responsive websites designed around what your customers need to do next.</p>
-      </div>
-      <div class="service">
-        <div class="num">02</div>
+      </a>
+      <a class="card reveal d1" href="services.html#graphic" style="text-decoration:none;">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4"/></svg></div>
         <h3>Graphic design</h3>
         <p>Logos, brand identity, social media content and print materials that look like one brand.</p>
-      </div>
-      <div class="service">
-        <div class="num">03</div>
+      </a>
+      <a class="card reveal d2" href="services.html#uiux" style="text-decoration:none;">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
         <h3>UI/UX design</h3>
         <p>Clear, intuitive interfaces for apps and websites, planned and tested before we build.</p>
-      </div>
-      <div class="service">
-        <div class="num">04</div>
+      </a>
+      <a class="card reveal" href="services.html#video" style="text-decoration:none;">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></div>
         <h3>Video editing</h3>
         <p>Short-form and promotional videos edited for engagement on Instagram, TikTok, and YouTube.</p>
-      </div>
-      <div class="service">
-        <div class="num">05</div>
+      </a>
+      <a class="card reveal d1" href="services.html#apps" style="text-decoration:none;">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
         <h3>App development</h3>
         <p>iOS and Android apps built from design to launch, with a focus on clean performance.</p>
-      </div>
-      <div class="service">
-        <div class="num">06</div>
+      </a>
+      <a class="card reveal d2" href="services.html#security" style="text-decoration:none;">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
         <h3>Security audits</h3>
         <p>Penetration testing and security reviews that help protect your website and your users.</p>
-      </div>
-    </div>
-
-    <div class="process">
-      <div><span>01</span><h3>Brief and discovery</h3><p>We learn your goals, audience, and constraints.</p></div>
-      <div><span>02</span><h3>Design and prototype</h3><p>You review clickable designs before we build.</p></div>
-      <div><span>03</span><h3>Build and launch</h3><p>We ship, test, and hand everything over.</p></div>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- WORK -->
-<section id="work">
+<!-- FEATURED WORK -->
+<section>
   <div class="wrap">
-    <div class="eyebrow">02 — Work</div>
-    <h2 style="font-size: clamp(32px, 4vw, 48px); margin-bottom: 16px;">Selected work</h2>
-    <p class="lead">Full projects and case studies are on our Behance portfolio.</p>
-
-    <div class="work-grid">
-      <article class="project">
-        <div class="thumb">[PROJECT IMAGE 01]</div>
+    <div class="eyebrow reveal">Selected work</div>
+    <h2 class="section-title reveal">Recent projects</h2>
+    <div class="grid grid-3" style="margin-top:48px;">
+      <article class="project reveal" style="position:relative;">
+        <div class="thumb">[PROJECT IMAGE]</div>
         <div class="body">
+          <span class="cat">Brand identity</span>
           <h3>Brand identity project</h3>
           <p>Logo, colour system and typography for a new brand.</p>
           <a href="https://www.behance.net/hussnainwaheed1" target="_blank" rel="noopener">View on Behance →</a>
         </div>
       </article>
-      <article class="project">
-        <div class="thumb">[PROJECT IMAGE 02]</div>
+      <article class="project reveal d1" style="position:relative;">
+        <div class="thumb">[PROJECT IMAGE]</div>
         <div class="body">
+          <span class="cat">Web design</span>
           <h3>Website redesign</h3>
           <p>Responsive homepage and service pages designed for clearer enquiries.</p>
           <a href="https://www.behance.net/hussnainwaheed1" target="_blank" rel="noopener">View on Behance →</a>
         </div>
       </article>
-      <article class="project">
-        <div class="thumb">[PROJECT IMAGE 03]</div>
+      <article class="project reveal d2" style="position:relative;">
+        <div class="thumb">[PROJECT IMAGE]</div>
         <div class="body">
+          <span class="cat">Social media</span>
           <h3>Social media campaign</h3>
           <p>Post, story and video templates for a consistent online presence.</p>
           <a href="https://www.behance.net/hussnainwaheed1" target="_blank" rel="noopener">View on Behance →</a>
         </div>
       </article>
     </div>
-    <div class="work-cta">
-      <a class="btn ghost" href="https://www.behance.net/hussnainwaheed1" target="_blank" rel="noopener">See the full portfolio on Behance</a>
+    <div style="margin-top:40px;" class="reveal"><a class="btn btn-ghost" href="work.html">See all projects <span class="arrow">→</span></a></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">How we work</div>
+    <h2 class="section-title reveal">From brief to launch, step by step.</h2>
+    <div class="steps">
+      <div class="step reveal"><span class="n">01</span><h3>Brief and discovery</h3><p>We learn your goals, audience, and constraints before we design anything.</p></div>
+      <div class="step reveal d1"><span class="n">02</span><h3>Design and prototype</h3><p>You review clickable designs, so changes happen before we build.</p></div>
+      <div class="step reveal d2"><span class="n">03</span><h3>Build and launch</h3><p>We build, test, and hand everything over, ready for your audience.</p></div>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact" style="border-bottom:none;">
-  <div class="wrap contact-wrap">
-    <div>
-      <div class="eyebrow">03 — Contact</div>
-      <h2 style="font-size: clamp(32px, 4vw, 48px);">Let's talk about your project</h2>
-      <p class="lead" style="margin-top:16px;">Tell us what you're building and we'll reply with next steps.</p>
-      <ul class="contact-list">
-        <li><div class="label">Email</div><a href="mailto:hussnainwaheed74@gmail.com">hussnainwaheed74@gmail.com</a></li>
-        <li><div class="label">Phone</div><a href="tel:+923035169558">+92 303 5169558</a></li>
-        <li><div class="label">Instagram</div><a href="https://www.instagram.com/technologia.studio/" target="_blank" rel="noopener">@technologia.studio</a></li>
-      </ul>
-    </div>
-    <div class="cta-box">
-      <h3>Free consultation</h3>
-      <p>Send us a message on Instagram with the word "PROJECT" and we'll set up a call to talk through your goals.</p>
-      <a class="btn" href="https://www.instagram.com/technologia.studio/" target="_blank" rel="noopener">DM "PROJECT" on Instagram</a>
+<!-- CTA -->
+<section>
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div>
+        <h2>Ready to start? Tell us what you're building.</h2>
+        <p>Send us a message on Instagram with the word "PROJECT" and we'll set up a free consultation.</p>
+      </div>
+      <a class="btn btn-paper" href="contact.html">Start a project <span class="arrow">→</span></a>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
-    <img src="assets/technologia-logo-paper.png" alt="Technologia Studio">
-    <span>© 2026 Technologia Studio. All rights reserved.</span>
+    <div class="footer-grid">
+      <div>
+        <img src="assets/technologia-logo-paper.png" alt="Technologia Studio">
+        <p>Graphic design, UI/UX, websites, video and apps. One studio for your whole brand.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hussnainwaheed74@gmail.com">hussnainwaheed74@gmail.com</a></li>
+          <li><a href="tel:+923035169558">+92 303 5169558</a></li>
+          <li><a href="https://www.instagram.com/technologia.studio/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.behance.net/hussnainwaheed1" target="_blank" rel="noopener">Behance</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Technologia Studio. All rights reserved.</span>
+      <span>Designed in-house</span>
+    </div>
   </div>
 </footer>
 
+<button class="to-top" aria-label="Back to top">↑</button>
+<script src="script.js"></script>
 </body>
 </html>
