@@ -335,3 +335,19 @@ footer a:hover { color: var(--paper); }
 .price-row.head { background: var(--ink); color: var(--paper); font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
 .price-row.head span:last-child { color: var(--paper); font-family: "JetBrains Mono", monospace; font-weight: 500; }
 @media (max-width: 560px) { .price-row { flex-direction: column; gap: 4px; } }
+
+/* ---------- Hero with 3D scene ---------- */
+.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: center; }
+.hero-copy { position: relative; z-index: 1; }
+.hero-3d { position: relative; width: 100%; height: 520px; min-width: 0; }
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-3d { height: 380px; order: 2; }
+}
+.no-3d .hero-3d { display: none; }
+
+/* ---------- 3D card tilt ---------- */
+.card.tilt { transform-style: preserve-3d; will-change: transform; transition: transform .25s ease-out, box-shadow .35s var(--ease), border-color .35s; }
+.hero-grid h1 { font-size: clamp(40px, 5.2vw, 76px); max-width: none; }
+.no-3d .hero-grid { grid-template-columns: 1fr; }
+.no-3d .hero-grid h1 { font-size: clamp(46px, 7.4vw, 96px); max-width: 16ch; }

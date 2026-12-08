@@ -57,22 +57,25 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Creative studio · Design · Web · Apps</div>
-    <h1>Brands, websites and apps that <span class="rotator" data-rotate="work hard|look sharp|convert|launch"></span></h1>
-    <p class="lead">Technologia Studio brings your business to life through graphic design, UI/UX, video, app development and security. One studio, one consistent result.</p>
-    <div class="hero-actions">
-      <a class="btn btn-solid" href="contact.html">Start a project <span class="arrow">→</span></a>
-      <a class="btn btn-ghost" href="work.html">See our work</a>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">Creative studio · Design · Web · Apps</div>
+      <h1>Brands, websites and apps that <span class="rotator" data-rotate="work hard|look sharp|convert|launch"></span></h1>
+      <p class="lead">Technologia Studio brings your business to life through graphic design, UI/UX, video, app development and security. One studio, one consistent result.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="contact.html">Start a project <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="work.html">See our work</a>
+      </div>
+      <div class="hero-tags">
+        <span class="tag">Graphic design</span>
+        <span class="tag">UI/UX</span>
+        <span class="tag">Website design</span>
+        <span class="tag">Video editing</span>
+        <span class="tag">App development</span>
+        <span class="tag">Security audits</span>
+      </div>
     </div>
-    <div class="hero-tags">
-      <span class="tag">Graphic design</span>
-      <span class="tag">UI/UX</span>
-      <span class="tag">Website design</span>
-      <span class="tag">Video editing</span>
-      <span class="tag">App development</span>
-      <span class="tag">Security audits</span>
-    </div>
+    <div class="hero-3d" id="hero-3d" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -82,32 +85,32 @@
     <div class="eyebrow reveal">What we do</div>
     <h2 class="section-title reveal">Everything your brand needs, in one studio.</h2>
     <div class="grid grid-3" style="margin-top:48px;">
-      <a class="card reveal" href="services.html#websites" style="text-decoration:none;">
+      <a class="card tilt reveal" href="services.html#websites" style="text-decoration:none;">
         <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
         <h3>Website design</h3>
         <p>Modern, responsive websites designed around what your customers need to do next.</p>
       </a>
-      <a class="card reveal d1" href="services.html#graphic" style="text-decoration:none;">
+      <a class="card tilt reveal d1" href="services.html#graphic" style="text-decoration:none;">
         <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4"/></svg></div>
         <h3>Graphic design</h3>
         <p>Logos, brand identity, social media content and print materials that look like one brand.</p>
       </a>
-      <a class="card reveal d2" href="services.html#uiux" style="text-decoration:none;">
+      <a class="card tilt reveal d2" href="services.html#uiux" style="text-decoration:none;">
         <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
         <h3>UI/UX design</h3>
         <p>Clear, intuitive interfaces for apps and websites, planned and tested before we build.</p>
       </a>
-      <a class="card reveal" href="services.html#video" style="text-decoration:none;">
+      <a class="card tilt reveal" href="services.html#video" style="text-decoration:none;">
         <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></div>
         <h3>Video editing</h3>
         <p>Short-form and promotional videos edited for engagement on Instagram, TikTok, and YouTube.</p>
       </a>
-      <a class="card reveal d1" href="services.html#apps" style="text-decoration:none;">
+      <a class="card tilt reveal d1" href="services.html#apps" style="text-decoration:none;">
         <div class="icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
         <h3>App development</h3>
         <p>iOS and Android apps built from design to launch, with a focus on clean performance.</p>
       </a>
-      <a class="card reveal d2" href="services.html#security" style="text-decoration:none;">
+      <a class="card tilt reveal d2" href="services.html#security" style="text-decoration:none;">
         <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
         <h3>Security audits</h3>
         <p>Penetration testing and security reviews that help protect your website and your users.</p>
@@ -267,5 +270,7 @@
 </a>
 <button class="to-top" aria-label="Back to top">↑</button>
 <script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="three-scene.js"></script>
 </body>
 </html>
