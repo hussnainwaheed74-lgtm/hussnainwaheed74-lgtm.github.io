@@ -40,7 +40,6 @@
 </head>
 <body>
 
-  <!-- Film grain overlay -->
   <div class="grain" aria-hidden="true"></div>
 
   <!-- Cursor: dot, ring and morphing label (fine pointers only) -->
@@ -56,11 +55,11 @@
     <div class="pre-bar"><span id="pre-fill"></span></div>
   </div>
 
-  <!-- 3D stage (Three.js canvas, fixed behind content) -->
+  <!-- 3D stage (Three.js canvas, fixed behind the content) -->
   <canvas id="scene" aria-hidden="true"></canvas>
   <div class="glow-fallback" id="glow-fallback" aria-hidden="true"></div>
 
-  <!-- Right-edge progress rail with live section index -->
+  <!-- Right-edge progress rail -->
   <aside class="rail" aria-hidden="true">
     <div class="rail-track"><span class="rail-fill" id="rail-fill"></span></div>
     <div class="rail-index"><span id="rail-num">01</span><small id="rail-name">Home</small></div>
@@ -107,7 +106,15 @@
       </a>
     </section>
 
-    <!-- ================= SERVICES (split view) ================= -->
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>BRAND IDENTITY · WEB ARCHITECTURE · UI/UX SYSTEMS · MOTION &amp; FILM · MOBILE APPS · SECURITY AUDITS ·</span>
+        <span>BRAND IDENTITY · WEB ARCHITECTURE · UI/UX SYSTEMS · MOTION &amp; FILM · MOBILE APPS · SECURITY AUDITS ·</span>
+      </div>
+    </div>
+
+    <!-- ================= SERVICES (split view + architectural spec) ================= -->
     <section id="services" class="section" data-section="Services">
       <div class="section-head">
         <p class="eyebrow" data-reveal>WHAT WE DO</p>
@@ -137,49 +144,106 @@
           </button>
         </div>
 
-        <div class="svc-stage" aria-live="polite">
-          <div class="svc-art" id="svc-art" aria-hidden="true">
-            <span class="svc-art-ring"></span>
-            <span class="svc-art-bar"></span>
-            <span class="svc-art-dot"></span>
+        <div class="svc-stage" id="svc-stage" aria-live="polite">
+          <div class="svc-blueprint" aria-hidden="true">
+            <svg class="arch is-on" data-arch="0" viewBox="0 0 400 300" fill="none">
+              <rect x="50" y="50" width="300" height="200" rx="4"/>
+              <line x1="50" y1="80" x2="350" y2="80"/>
+              <circle cx="66" cy="65" r="4"/><circle cx="82" cy="65" r="4"/><circle cx="98" cy="65" r="4"/>
+              <rect x="80" y="110" width="150" height="16"/><rect x="80" y="136" width="230" height="8"/><rect x="80" y="152" width="200" height="8"/>
+              <rect x="80" y="196" width="110" height="24" rx="12"/>
+              <rect x="250" y="110" width="80" height="90"/>
+              <line x1="50" y1="50" x2="350" y2="250" class="guide"/>
+            </svg>
+            <svg class="arch" data-arch="1" viewBox="0 0 400 300" fill="none">
+              <circle cx="200" cy="150" r="110"/><circle cx="200" cy="150" r="74"/><circle cx="200" cy="150" r="38"/>
+              <line x1="20" y1="150" x2="380" y2="150" class="guide"/><line x1="200" y1="20" x2="200" y2="280" class="guide"/>
+              <line x1="60" y1="60" x2="340" y2="240" class="guide"/><line x1="340" y1="60" x2="60" y2="240" class="guide"/>
+              <rect x="186" y="136" width="28" height="28"/>
+            </svg>
+            <svg class="arch" data-arch="2" viewBox="0 0 400 300" fill="none">
+              <rect x="150" y="40" width="100" height="190" rx="16"/>
+              <line x1="150" y1="74" x2="250" y2="74"/>
+              <circle cx="60" cy="90" r="18"/><circle cx="340" cy="90" r="18"/><circle cx="60" cy="210" r="18"/><circle cx="340" cy="210" r="18"/>
+              <path d="M78 90 L150 110"/><path d="M322 90 L250 110"/><path d="M78 210 L150 180"/><path d="M322 210 L250 180"/>
+              <rect x="170" y="110" width="60" height="16" rx="8"/><rect x="170" y="140" width="60" height="16" rx="8"/><rect x="170" y="170" width="60" height="16" rx="8"/>
+            </svg>
+            <svg class="arch" data-arch="3" viewBox="0 0 400 300" fill="none">
+              <rect x="40" y="36" width="320" height="32"/>
+              <rect x="40" y="88" width="320" height="40"/><rect x="60" y="96" width="110" height="24"/><rect x="200" y="96" width="140" height="24"/>
+              <rect x="40" y="148" width="320" height="40"/><rect x="100" y="156" width="210" height="24"/>
+              <rect x="40" y="208" width="320" height="40"/><rect x="60" y="216" width="90" height="24"/><rect x="180" y="216" width="150" height="24"/>
+              <line x1="170" y1="20" x2="170" y2="270" class="playhead"/>
+            </svg>
+            <svg class="arch" data-arch="4" viewBox="0 0 400 300" fill="none">
+              <rect x="70" y="60" width="110" height="190" rx="14" transform="rotate(-8 125 155)"/>
+              <rect x="145" y="50" width="110" height="190" rx="14"/>
+              <rect x="220" y="60" width="110" height="190" rx="14" transform="rotate(8 275 155)"/>
+              <line x1="30" y1="270" x2="370" y2="270" class="guide"/>
+              <circle cx="200" cy="145" r="6"/>
+            </svg>
+            <svg class="arch" data-arch="5" viewBox="0 0 400 300" fill="none">
+              <path d="M200 40 L320 84 L320 160 C320 220 270 252 200 272 C130 252 80 220 80 160 L80 84 Z"/>
+              <path d="M200 70 L296 104 L296 160 C296 206 258 232 200 250 C142 232 104 206 104 160 L104 104 Z" class="guide"/>
+              <rect x="180" y="140" width="40" height="34" rx="4"/>
+              <path d="M186 140 L186 124 A14 14 0 0 1 214 124 L214 140"/>
+            </svg>
           </div>
-          <div class="svc-panels">
-            <article class="svc-panel" data-panel="0">
-              <p class="svc-kicker">01 — Website Design</p>
-              <h3 class="svc-title">Website Design</h3>
-              <p class="svc-text">Modern, responsive websites designed around what your customers need to do next.</p>
-            </article>
-            <article class="svc-panel" data-panel="1" hidden>
-              <p class="svc-kicker">02 — Graphic Design</p>
-              <h3 class="svc-title">Graphic Design</h3>
-              <p class="svc-text">Logos, brand identity, social media content and print materials that look like one brand.</p>
-            </article>
-            <article class="svc-panel" data-panel="2" hidden>
-              <p class="svc-kicker">03 — UI/UX Design</p>
-              <h3 class="svc-title">UI/UX Design</h3>
-              <p class="svc-text">Clear, intuitive interfaces for apps and websites, planned and tested before we build.</p>
-            </article>
-            <article class="svc-panel" data-panel="3" hidden>
-              <p class="svc-kicker">04 — Video Editing</p>
-              <h3 class="svc-title">Video Editing</h3>
-              <p class="svc-text">Short-form and promotional videos edited for engagement on Instagram, TikTok, and YouTube.</p>
-            </article>
-            <article class="svc-panel" data-panel="4" hidden>
-              <p class="svc-kicker">05 — App Development</p>
-              <h3 class="svc-title">App Development</h3>
-              <p class="svc-text">iOS and Android apps built from design to launch, with a focus on clean performance.</p>
-            </article>
-            <article class="svc-panel" data-panel="5" hidden>
-              <p class="svc-kicker">06 — Security Audits</p>
-              <h3 class="svc-title">Security Audits</h3>
-              <p class="svc-text">Penetration testing and security reviews that help protect your website and your users.</p>
-            </article>
+
+          <div class="svc-readout">
+            <div class="svc-panels">
+              <article class="svc-panel" data-panel="0">
+                <p class="svc-kicker">01 — Website Design</p>
+                <h3 class="svc-title">Website Design</h3>
+                <p class="svc-text">Modern, responsive websites designed around what your customers need to do next.</p>
+                <dl class="spec"><dt>Discipline</dt><dd>Web architecture</dd><dt>Output</dt><dd>Responsive pages &amp; components</dd><dt>Method</dt><dd>Structure, then surface</dd></dl>
+              </article>
+              <article class="svc-panel" data-panel="1" hidden>
+                <p class="svc-kicker">02 — Graphic Design</p>
+                <h3 class="svc-title">Graphic Design</h3>
+                <p class="svc-text">Logos, brand identity, social media content and print materials that look like one brand.</p>
+                <dl class="spec"><dt>Discipline</dt><dd>Identity systems</dd><dt>Output</dt><dd>Logo, palette, type, templates</dd><dt>Method</dt><dd>Grid, rhythm, restraint</dd></dl>
+              </article>
+              <article class="svc-panel" data-panel="2" hidden>
+                <p class="svc-kicker">03 — UI/UX Design</p>
+                <h3 class="svc-title">UI/UX Design</h3>
+                <p class="svc-text">Clear, intuitive interfaces for apps and websites, planned and tested before we build.</p>
+                <dl class="spec"><dt>Discipline</dt><dd>Interaction design</dd><dt>Output</dt><dd>User flows, prototypes</dd><dt>Method</dt><dd>Prototype, test, refine</dd></dl>
+              </article>
+              <article class="svc-panel" data-panel="3" hidden>
+                <p class="svc-kicker">04 — Video Editing</p>
+                <h3 class="svc-title">Video Editing</h3>
+                <p class="svc-text">Short-form and promotional videos edited for engagement on Instagram, TikTok, and YouTube.</p>
+                <dl class="spec"><dt>Discipline</dt><dd>Motion &amp; film</dd><dt>Output</dt><dd>Reels, shorts, promos</dd><dt>Method</dt><dd>Pace, hook, cut</dd></dl>
+              </article>
+              <article class="svc-panel" data-panel="4" hidden>
+                <p class="svc-kicker">05 — App Development</p>
+                <h3 class="svc-title">App Development</h3>
+                <p class="svc-text">iOS and Android apps built from design to launch, with a focus on clean performance.</p>
+                <dl class="spec"><dt>Discipline</dt><dd>Mobile engineering</dd><dt>Output</dt><dd>iOS &amp; Android apps</dd><dt>Method</dt><dd>Design, build, test, ship</dd></dl>
+              </article>
+              <article class="svc-panel" data-panel="5" hidden>
+                <p class="svc-kicker">06 — Security Audits</p>
+                <h3 class="svc-title">Security Audits</h3>
+                <p class="svc-text">Penetration testing and security reviews that help protect your website and your users.</p>
+                <dl class="spec"><dt>Discipline</dt><dd>Security review</dd><dt>Output</dt><dd>Findings &amp; fixes</dd><dt>Method</dt><dd>Test, report, harden</dd></dl>
+              </article>
+            </div>
+            <p class="coords" id="coords" aria-hidden="true">X 000.00 · Y 000.00 · AXIS 01</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= WORK (index list + floating preview) ================= -->
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee marquee-reverse" aria-hidden="true">
+      <div class="marquee-track">
+        <span>BRAND IDENTITY · WEB ARCHITECTURE · UI/UX SYSTEMS · MOTION &amp; FILM · MOBILE APPS · SECURITY AUDITS ·</span>
+        <span>BRAND IDENTITY · WEB ARCHITECTURE · UI/UX SYSTEMS · MOTION &amp; FILM · MOBILE APPS · SECURITY AUDITS ·</span>
+      </div>
+    </div>
+
+    <!-- ================= WORK ================= -->
     <section id="work" class="section" data-section="Work">
       <div class="section-head">
         <p class="eyebrow" data-reveal>SELECTED WORK</p>
@@ -189,35 +253,69 @@
 
       <ol class="work-index">
         <li>
-          <a href="https://www.behance.net/gallery/259410821/Pantsuite-Professionals-Intro-Outro" target="_blank" rel="noopener" class="work-row" data-art="art-a" data-reveal>
+          <a href="https://www.behance.net/gallery/259410821/Pantsuite-Professionals-Intro-Outro" target="_blank" rel="noopener" class="work-row" data-art="art-a" data-case="0" data-reveal>
             <span class="work-no">01</span>
             <span class="work-title">Pantsuite Professionals Intro &amp; Outro</span>
             <span class="work-meta">VIDEO</span>
-            <span class="work-go" aria-hidden="true">View on Behance →</span>
+            <span class="work-go" aria-hidden="true">Open case study →</span>
           </a>
         </li>
         <li>
-          <a href="https://www.behance.net/gallery/259410157/Is-your-company-ready-for-AI-post" target="_blank" rel="noopener" class="work-row" data-art="art-b" data-reveal>
+          <a href="https://www.behance.net/gallery/259410157/Is-your-company-ready-for-AI-post" target="_blank" rel="noopener" class="work-row" data-art="art-b" data-case="1" data-reveal>
             <span class="work-no">02</span>
             <span class="work-title">Is Your Company Ready for AI?</span>
             <span class="work-meta">SOCIAL MEDIA</span>
-            <span class="work-go" aria-hidden="true">View on Behance →</span>
+            <span class="work-go" aria-hidden="true">Open case study →</span>
           </a>
         </li>
         <li>
-          <a href="https://www.behance.net/gallery/259410319/carousel-Design" target="_blank" rel="noopener" class="work-row" data-art="art-c" data-reveal>
+          <a href="https://www.behance.net/gallery/259410319/carousel-Design" target="_blank" rel="noopener" class="work-row" data-art="art-c" data-case="2" data-reveal>
             <span class="work-no">03</span>
             <span class="work-title">Carousel Design</span>
             <span class="work-meta">SOCIAL MEDIA</span>
-            <span class="work-go" aria-hidden="true">View on Behance →</span>
+            <span class="work-go" aria-hidden="true">Open case study →</span>
           </a>
         </li>
       </ol>
 
+      <!-- Floating editorial preview cards (follow the cursor) -->
       <div class="work-preview" id="work-preview" aria-hidden="true">
-        <div class="wp-art art-a" data-preview="art-a"><span>Pantsuite Professionals</span></div>
-        <div class="wp-art art-b" data-preview="art-b"><span>AI Readiness</span></div>
-        <div class="wp-art art-c" data-preview="art-c"><span>Carousel Design</span></div>
+        <div class="wp-art art-a" data-preview="art-a">
+          <div class="wp-layer wp-bg"></div>
+          <svg class="wp-svg" viewBox="0 0 340 260" fill="none">
+            <circle class="m1" cx="250" cy="90" r="46"/>
+            <circle class="m2" cx="250" cy="90" r="28"/>
+            <line class="m3" x1="20" y1="150" x2="320" y2="150"/>
+            <line class="m4" x1="20" y1="170" x2="210" y2="170"/>
+            <rect class="m5" x="30" y="40" width="54" height="54"/>
+          </svg>
+          <div class="wp-type"><span class="wp-cat">01 // VIDEO</span><span class="wp-title">Pantsuite Professionals</span></div>
+          <span class="wp-grain"></span>
+        </div>
+        <div class="wp-art art-b" data-preview="art-b">
+          <div class="wp-layer wp-bg"></div>
+          <svg class="wp-svg" viewBox="0 0 340 260" fill="none">
+            <rect class="m1" x="200" y="30" width="110" height="110" rx="6"/>
+            <path class="m2" d="M20 210 Q110 120 200 200 T330 180"/>
+            <circle class="m3" cx="110" cy="90" r="22"/>
+            <line class="m4" x1="20" y1="60" x2="160" y2="60"/>
+            <line class="m5" x1="20" y1="76" x2="120" y2="76"/>
+          </svg>
+          <div class="wp-type"><span class="wp-cat">02 // SOCIAL MEDIA</span><span class="wp-title">AI Readiness</span></div>
+          <span class="wp-grain"></span>
+        </div>
+        <div class="wp-art art-c" data-preview="art-c">
+          <div class="wp-layer wp-bg"></div>
+          <svg class="wp-svg" viewBox="0 0 340 260" fill="none">
+            <rect class="m1" x="30" y="40" width="80" height="120"/>
+            <rect class="m2" x="122" y="40" width="80" height="120"/>
+            <rect class="m3" x="214" y="40" width="80" height="120"/>
+            <line class="m4" x1="30" y1="200" x2="294" y2="200"/>
+            <circle class="m5" cx="294" cy="200" r="5"/>
+          </svg>
+          <div class="wp-type"><span class="wp-cat">03 // SOCIAL MEDIA</span><span class="wp-title">Carousel Design</span></div>
+          <span class="wp-grain"></span>
+        </div>
       </div>
     </section>
 
@@ -274,6 +372,14 @@
       </div>
     </section>
 
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>BRAND IDENTITY · WEB ARCHITECTURE · UI/UX SYSTEMS · MOTION &amp; FILM · MOBILE APPS · SECURITY AUDITS ·</span>
+        <span>BRAND IDENTITY · WEB ARCHITECTURE · UI/UX SYSTEMS · MOTION &amp; FILM · MOBILE APPS · SECURITY AUDITS ·</span>
+      </div>
+    </div>
+
     <!-- ================= ABOUT ================= -->
     <section id="about" class="section" data-section="About">
       <div class="about-grid">
@@ -322,8 +428,70 @@
     </div>
   </footer>
 
-  <!-- Three.js (r128), GSAP, ScrollTrigger, Lenis -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- ================= CASE STUDY DRAWER ================= -->
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-backdrop" data-drawer-close></div>
+    <div class="drawer-panel" id="drawer-panel">
+      <header class="drawer-top">
+        <span class="drawer-index" id="drawer-index">01 // VIDEO</span>
+        <button class="drawer-close" id="drawer-close" data-drawer-close aria-label="Close case study">Close <span aria-hidden="true">✕</span></button>
+      </header>
+
+      <div class="drawer-body">
+        <h2 class="display drawer-title" id="drawer-title">Pantsuite Professionals Intro &amp; Outro</h2>
+
+        <div class="drawer-visual" id="drawer-visual" aria-hidden="true">
+          <div class="dv-layer dv-bg"></div>
+          <svg class="dv-svg" viewBox="0 0 800 420" fill="none">
+            <circle class="dm1" cx="560" cy="200" r="150"/>
+            <circle class="dm2" cx="560" cy="200" r="96"/>
+            <circle class="dm3" cx="560" cy="200" r="42"/>
+            <line class="dm4" x1="40" y1="300" x2="760" y2="300"/>
+            <line class="dm5" x1="40" y1="330" x2="460" y2="330"/>
+            <rect class="dm6" x="60" y="60" width="180" height="120"/>
+          </svg>
+          <div class="dv-type"><span id="dv-cat">01 // VIDEO</span></div>
+        </div>
+
+        <div class="case-blocks">
+          <article class="case" data-case="0" hidden>
+            <div class="case-block"><h3>The Brief</h3><p>A professional brand needed an intro and outro that feel composed and confident, bookending the main video without distracting from its message.</p></div>
+            <div class="case-block"><h3>Creative Direction &amp; Execution</h3><p>Motion was kept deliberate: measured type reveals, clean geometric transitions and a restrained palette, edited to suit the brand's tone.</p></div>
+            <div class="case-block"><h3>Deliverables &amp; Tools Used</h3><p>Intro and outro sequences.</p><p class="tools-line">After Effects / Premiere Pro</p></div>
+            <div class="case-block"><h3>Impact</h3><p>A polished opening and close that frame the brand's main content from the first second.</p></div>
+          </article>
+          <article class="case" data-case="1" hidden>
+            <div class="case-block"><h3>The Brief</h3><p>A thought-leadership post to help businesses think about preparing for AI.</p></div>
+            <div class="case-block"><h3>Creative Direction &amp; Execution</h3><p>Bold typographic hierarchy and a clean layout built to make a complex idea easy to scan on a phone.</p></div>
+            <div class="case-block"><h3>Deliverables &amp; Tools Used</h3><p>Single feed post.</p><p class="tools-line">Illustrator / Photoshop</p></div>
+            <div class="case-block"><h3>Impact</h3><p>A clear, shareable message that positions the brand as a thoughtful voice on AI readiness.</p></div>
+          </article>
+          <article class="case" data-case="2" hidden>
+            <div class="case-block"><h3>The Brief</h3><p>A multi-slide carousel that carries one story from the first slide to the last.</p></div>
+            <div class="case-block"><h3>Creative Direction &amp; Execution</h3><p>A consistent grid, progressive reveals across slides and a strong opening slide to stop the scroll.</p></div>
+            <div class="case-block"><h3>Deliverables &amp; Tools Used</h3><p>Multi-slide carousel.</p><p class="tools-line">Figma</p></div>
+            <div class="case-block"><h3>Impact</h3><p>Designed to be read in full, from the first slide through to the call to action.</p></div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="drawer-actions">
+        <a class="btn btn-primary" id="drawer-behance" href="#" target="_blank" rel="noopener">Launch Full Case Study on Behance <span aria-hidden="true">→</span></a>
+        <button class="btn btn-ghost" id="drawer-contact" type="button">Start a Similar Project</button>
+      </footer>
+    </div>
+  </aside>
+
+  <!-- Three.js r128 + examples (RoomEnvironment, post-processing), GSAP, Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/MaskPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
