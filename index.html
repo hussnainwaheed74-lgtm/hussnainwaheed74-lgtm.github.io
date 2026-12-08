@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Technologia Studio | Brands, Websites and Apps That Launch</title>
+  <meta name="description" content="Technologia Studio brings your business to life through graphic design, UI/UX, video, app development and security audits. Start a project today.">
+  <meta name="theme-color" content="#09090B">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://hussnainwaheed74-lgtm.github.io/">
+  <meta property="og:title" content="Technologia Studio">
+  <meta property="og:description" content="Brands, websites and apps that launch.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hussnainwaheed74-lgtm.github.io/">
+  <link rel="icon" href="assets/technologia-logo-ink.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Technologia Studio",
+    "url": "https://hussnainwaheed74-lgtm.github.io/",
+    "logo": "https://hussnainwaheed74-lgtm.github.io/assets/technologia-logo-ink.png",
+    "email": "hussnainwaheed74@gmail.com",
+    "telephone": "+92-303-5169558",
+    "priceRange": "$$",
+    "areaServed": "Worldwide",
+    "sameAs": [
+      "https://www.instagram.com/technologia.studio/",
+      "https://www.behance.net/hussnainwaheed1"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Film grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Cursor: dot, ring and morphing label (fine pointers only) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+    <span class="cursor-label" id="cursor-label"></span>
+  </div>
+
+  <!-- Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <p class="pre-brand">TECHNOLOGIA STUDIO</p>
+    <p class="pre-count"><span id="pre-num">0</span><span class="pre-pct">%</span></p>
+    <div class="pre-bar"><span id="pre-fill"></span></div>
+  </div>
+
+  <!-- 3D stage (Three.js canvas, fixed behind content) -->
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="glow-fallback" id="glow-fallback" aria-hidden="true"></div>
+
+  <!-- Right-edge progress rail with live section index -->
+  <aside class="rail" aria-hidden="true">
+    <div class="rail-track"><span class="rail-fill" id="rail-fill"></span></div>
+    <div class="rail-index"><span id="rail-num">01</span><small id="rail-name">Home</small></div>
+  </aside>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#home" class="brand" aria-label="Technologia Studio home">
+        <img src="assets/technologia-logo-paper.png" alt="Technologia Studio" width="150" height="24">
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="#contact" class="pill magnetic">Start a Project</a>
+        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="content">
+
+    <!-- ================= HOME / HERO ================= -->
+    <section id="home" class="hero" data-section="Home">
+      <div class="hero-copy">
+        <p class="eyebrow" data-reveal>CREATIVE STUDIO · DESIGN · WEB · APPS</p>
+        <h1 class="display hero-title" data-split>Brands, websites and apps that launch.</h1>
+        <p class="lead" data-reveal>Technologia Studio brings your business to life through graphic design, UI/UX, video, app development and security. One studio, one consistent result.</p>
+        <div class="hero-actions" data-reveal>
+          <a href="#contact" class="btn btn-primary magnetic">Start a project <span aria-hidden="true">→</span></a>
+          <a href="#work" class="btn btn-ghost magnetic">See our work</a>
+        </div>
+      </div>
+      <p class="hero-hint" aria-hidden="true">Drag the sculpture</p>
+      <a href="#services" class="scroll-cue" aria-label="Scroll to services">
+        <span>Scroll</span><i></i>
+      </a>
+    </section>
+
+    <!-- ================= SERVICES (split view) ================= -->
+    <section id="services" class="section" data-section="Services">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>WHAT WE DO</p>
+        <h2 class="display section-title" data-split-block>Everything your brand needs, in one studio.</h2>
+        <span class="hairline" data-line></span>
+      </div>
+
+      <div class="svc-split">
+        <div class="svc-list" role="tablist" aria-label="Services">
+          <button class="svc-item is-active" role="tab" aria-selected="true" data-index="0" data-reveal>
+            <span class="svc-no">01</span><span class="svc-name">Website Design</span><span class="svc-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="svc-item" role="tab" aria-selected="false" data-index="1" data-reveal>
+            <span class="svc-no">02</span><span class="svc-name">Graphic Design</span><span class="svc-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="svc-item" role="tab" aria-selected="false" data-index="2" data-reveal>
+            <span class="svc-no">03</span><span class="svc-name">UI/UX Design</span><span class="svc-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="svc-item" role="tab" aria-selected="false" data-index="3" data-reveal>
+            <span class="svc-no">04</span><span class="svc-name">Video Editing</span><span class="svc-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="svc-item" role="tab" aria-selected="false" data-index="4" data-reveal>
+            <span class="svc-no">05</span><span class="svc-name">App Development</span><span class="svc-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="svc-item" role="tab" aria-selected="false" data-index="5" data-reveal>
+            <span class="svc-no">06</span><span class="svc-name">Security Audits</span><span class="svc-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="svc-stage" aria-live="polite">
+          <div class="svc-art" id="svc-art" aria-hidden="true">
+            <span class="svc-art-ring"></span>
+            <span class="svc-art-bar"></span>
+            <span class="svc-art-dot"></span>
+          </div>
+          <div class="svc-panels">
+            <article class="svc-panel" data-panel="0">
+              <p class="svc-kicker">01 — Website Design</p>
+              <h3 class="svc-title">Website Design</h3>
+              <p class="svc-text">Modern, responsive websites designed around what your customers need to do next.</p>
+            </article>
+            <article class="svc-panel" data-panel="1" hidden>
+              <p class="svc-kicker">02 — Graphic Design</p>
+              <h3 class="svc-title">Graphic Design</h3>
+              <p class="svc-text">Logos, brand identity, social media content and print materials that look like one brand.</p>
+            </article>
+            <article class="svc-panel" data-panel="2" hidden>
+              <p class="svc-kicker">03 — UI/UX Design</p>
+              <h3 class="svc-title">UI/UX Design</h3>
+              <p class="svc-text">Clear, intuitive interfaces for apps and websites, planned and tested before we build.</p>
+            </article>
+            <article class="svc-panel" data-panel="3" hidden>
+              <p class="svc-kicker">04 — Video Editing</p>
+              <h3 class="svc-title">Video Editing</h3>
+              <p class="svc-text">Short-form and promotional videos edited for engagement on Instagram, TikTok, and YouTube.</p>
+            </article>
+            <article class="svc-panel" data-panel="4" hidden>
+              <p class="svc-kicker">05 — App Development</p>
+              <h3 class="svc-title">App Development</h3>
+              <p class="svc-text">iOS and Android apps built from design to launch, with a focus on clean performance.</p>
+            </article>
+            <article class="svc-panel" data-panel="5" hidden>
+              <p class="svc-kicker">06 — Security Audits</p>
+              <h3 class="svc-title">Security Audits</h3>
+              <p class="svc-text">Penetration testing and security reviews that help protect your website and your users.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WORK (index list + floating preview) ================= -->
+    <section id="work" class="section" data-section="Work">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>SELECTED WORK</p>
+        <h2 class="display section-title" data-split-block>Recent projects</h2>
+        <span class="hairline" data-line></span>
+      </div>
+
+      <ol class="work-index">
+        <li>
+          <a href="https://www.behance.net/gallery/259410821/Pantsuite-Professionals-Intro-Outro" target="_blank" rel="noopener" class="work-row" data-art="art-a" data-reveal>
+            <span class="work-no">01</span>
+            <span class="work-title">Pantsuite Professionals Intro &amp; Outro</span>
+            <span class="work-meta">VIDEO</span>
+            <span class="work-go" aria-hidden="true">View on Behance →</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.behance.net/gallery/259410157/Is-your-company-ready-for-AI-post" target="_blank" rel="noopener" class="work-row" data-art="art-b" data-reveal>
+            <span class="work-no">02</span>
+            <span class="work-title">Is Your Company Ready for AI?</span>
+            <span class="work-meta">SOCIAL MEDIA</span>
+            <span class="work-go" aria-hidden="true">View on Behance →</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.behance.net/gallery/259410319/carousel-Design" target="_blank" rel="noopener" class="work-row" data-art="art-c" data-reveal>
+            <span class="work-no">03</span>
+            <span class="work-title">Carousel Design</span>
+            <span class="work-meta">SOCIAL MEDIA</span>
+            <span class="work-go" aria-hidden="true">View on Behance →</span>
+          </a>
+        </li>
+      </ol>
+
+      <div class="work-preview" id="work-preview" aria-hidden="true">
+        <div class="wp-art art-a" data-preview="art-a"><span>Pantsuite Professionals</span></div>
+        <div class="wp-art art-b" data-preview="art-b"><span>AI Readiness</span></div>
+        <div class="wp-art art-c" data-preview="art-c"><span>Carousel Design</span></div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <section id="process" class="section" data-section="Process">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>HOW WE WORK</p>
+        <h2 class="display section-title" data-split-block>From brief to launch, step by step.</h2>
+        <span class="hairline" data-line></span>
+      </div>
+      <div class="process">
+        <div class="step tilt" data-reveal>
+          <span class="step-no">01</span>
+          <h3 class="step-title">Brief and discovery</h3>
+          <p class="step-text">We learn your goals, audience, and constraints before we design anything.</p>
+        </div>
+        <div class="step tilt" data-reveal>
+          <span class="step-no">02</span>
+          <h3 class="step-title">Design and prototype</h3>
+          <p class="step-text">You review clickable designs, so changes happen before we build.</p>
+        </div>
+        <div class="step tilt" data-reveal>
+          <span class="step-no">03</span>
+          <h3 class="step-title">Build and launch</h3>
+          <p class="step-text">We build, test, and hand everything over, ready for your audience.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CLIENT FEEDBACK ================= -->
+    <section id="clients" class="section" data-section="Clients">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>CLIENT FEEDBACK</p>
+        <h2 class="display section-title" data-split-block>What clients say</h2>
+        <span class="hairline" data-line></span>
+      </div>
+      <div class="quotes">
+        <figure class="quote tilt" data-reveal>
+          <blockquote>"Our old website felt completely outdated, and they turned it into a modern, fast, and easy-to-navigate platform. Our bounce rate dropped within weeks, and customers constantly compliment the new layout. Worth every penny!"</blockquote>
+          <figcaption><strong>Emily Henderson</strong><span>Denver, CO · Web design</span></figcaption>
+        </figure>
+        <figure class="quote tilt" data-reveal>
+          <blockquote>"I sent over hours of raw, messy footage and got back a crisp, engaging YouTube video with great pacing and clean transitions. They nailed the exact vibe I was looking for on the first draft."</blockquote>
+          <figcaption><strong>Devon B.</strong><span>Video editing</span></figcaption>
+        </figure>
+        <figure class="quote tilt" data-reveal>
+          <blockquote>"They redesigned our e-commerce site and created a cohesive set of social media templates to match. Having everything look unified across our website and Instagram has made our brand look ten times more professional."</blockquote>
+          <figcaption><strong>Hannah Gill</strong><span>Web design &amp; social media</span></figcaption>
+        </figure>
+        <figure class="quote tilt" data-reveal>
+          <blockquote>"Outstanding work on our promotional videos and daily social media creatives. They understood our target audience right away, delivered every edit before the deadline, and kept revisions completely hassle-free."</blockquote>
+          <figcaption><strong>Usman Tariq</strong><span>Islamabad, Pakistan · Video &amp; social media</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="section" data-section="About">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow" data-reveal>ABOUT</p>
+          <h2 class="display section-title" data-split-block>The person behind the studio.</h2>
+          <span class="hairline" data-line></span>
+        </div>
+        <div class="about-copy" data-reveal>
+          <p>I'm Hussnain, a graphic designer based in Pakistan. I started with visual design and have since expanded into video editing, website design, and app development, so one person can take a project from the first logo to the finished website.</p>
+          <p>Technologia Studio exists to make that process simple: one clear point of contact, clear timelines, and designs that look consistent across your website, social media and print.</p>
+          <ul class="tools" aria-label="Tools">
+            <li class="tool-badge">Adobe Photoshop</li>
+            <li class="tool-badge">Illustrator</li>
+            <li class="tool-badge">Premiere Pro</li>
+            <li class="tool-badge">Figma</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="section contact" data-section="Contact">
+      <p class="eyebrow" data-reveal>CONTACT</p>
+      <h2 class="display contact-title" data-split-block>Ready to start? Tell us what you're building.</h2>
+      <span class="hairline" data-line></span>
+      <p class="lead" data-reveal>Send us a message on Instagram with the word "PROJECT" and we'll set up a free consultation.</p>
+      <div class="contact-actions" data-reveal>
+        <a href="https://www.instagram.com/technologia.studio/" target="_blank" rel="noopener" class="btn btn-primary magnetic">DM "PROJECT" on Instagram <span aria-hidden="true">→</span></a>
+        <a href="https://wa.me/923035169558?text=Hi%20Technologia%20Studio%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn btn-ghost magnetic">Chat on WhatsApp</a>
+      </div>
+      <ul class="contact-list" data-reveal>
+        <li><span>Email</span><a href="mailto:hussnainwaheed74@gmail.com">hussnainwaheed74@gmail.com</a></li>
+        <li><span>Phone / WhatsApp</span><a href="tel:+923035169558">+92 303 5169558</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/technologia.studio/" target="_blank" rel="noopener">@technologia.studio</a></li>
+        <li><span>Behance</span><a href="https://www.behance.net/hussnainwaheed1" target="_blank" rel="noopener">behance.net/hussnainwaheed1</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <img src="assets/technologia-logo-paper.png" alt="Technologia Studio" width="150" height="24">
+      <p>© <span id="year">2026</span> Technologia Studio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Three.js (r128), GSAP, ScrollTrigger, Lenis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
